@@ -2,37 +2,47 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F8FC"
+    android:background="#F7F9FA"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
+        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="PUBRoom"
-            android:textColor="#3949AB"
-            android:textSize="26sp"
+            android:textColor="#183B56"
+            android:textSize="27sp"
             android:textStyle="bold" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="25dp"
             android:text="Reservation Details"
-            android:textColor="#202124"
-            android:textSize="26sp"
+            android:textColor="#183B56"
+            android:textSize="25sp"
             android:textStyle="bold" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Review the information of your reservation."
+            android:textColor="#64748B"
+            android:textSize="13sp"
+            android:layout_marginBottom="22dp" />
+
+        <!-- Reservation Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:background="#FFFFFF"
+            android:background="@drawable/bg_room_card"
             android:elevation="3dp"
             android:orientation="vertical"
             android:padding="20dp">
@@ -40,105 +50,142 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Room"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:text="RESERVATION"
+                android:textColor="#397A8C"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
 
             <TextView
                 android:id="@+id/tvDetailRoom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="22dp"
                 android:text="Meeting Room A"
-                android:textColor="#3949AB"
-                android:textSize="21sp"
+                android:textColor="#183B56"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#DCE4E8"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Date -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Booking Date"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:textColor="#64748B"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvDetailDate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:textColor="#202124"
-                android:textSize="16sp" />
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp"
+                android:textColor="#263746"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
+            <!-- Time -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Time"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:textColor="#64748B"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvDetailTime"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:textColor="#202124"
-                android:textSize="16sp" />
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp"
+                android:textColor="#263746"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
+            <!-- Purpose -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Purpose"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:textColor="#64748B"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvDetailPurpose"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:textColor="#202124"
-                android:textSize="16sp" />
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="18dp"
+                android:textColor="#263746"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
+            <!-- Participants -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Participants"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:textColor="#64748B"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvDetailParticipants"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                android:textColor="#202124"
-                android:textSize="16sp" />
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="20dp"
+                android:textColor="#263746"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#DCE4E8"
+                android:layout_marginBottom="18dp" />
+
+            <!-- Booking Status -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Booking Status"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:textColor="#64748B"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/tvDetailStatus"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#2E7D32"
-                android:textSize="17sp"
+                android:layout_marginTop="9dp"
+                android:background="#EAF2F5"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="9dp"
+                android:text="Pending"
+                android:textColor="#397A8C"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- Back Button -->
         <Button
             android:id="@+id/btnDetailBack"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="54dp"
             android:layout_marginTop="24dp"
-            android:backgroundTint="#3949AB"
-            android:text="BACK"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="#183B56"
+            android:text="Back to My Bookings"
+            android:textAllCaps="false"
             android:textColor="#FFFFFF"
+            android:textSize="14sp"
             android:textStyle="bold" />
 
     </LinearLayout>

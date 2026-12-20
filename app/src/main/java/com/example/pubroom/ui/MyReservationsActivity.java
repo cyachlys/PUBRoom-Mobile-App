@@ -1,10 +1,8 @@
-
 package com.example.pubroom.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,11 +27,10 @@ public class MyReservationsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_my_reservations);
 
+        BottomNavHelper.setup(this, R.id.navBookings);
+
         rvReservations = findViewById(R.id.rvReservations);
         tvEmpty = findViewById(R.id.tvEmpty);
-        Button btnBack = findViewById(R.id.btnBack);
-
-        btnBack.setOnClickListener(v -> finish());
 
         rvReservations.setLayoutManager(
                 new LinearLayoutManager(this)
