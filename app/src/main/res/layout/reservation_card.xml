@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="18dp"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_room_card"
+    android:elevation="2dp">
+
+    <!-- Room Name -->
+    <TextView
+        android:id="@+id/tvReservationRoom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Meeting Room A"
+        android:textColor="#183B56"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <!-- Date -->
+    <TextView
+        android:id="@+id/tvReservationDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="#64748B"
+        android:textSize="13sp" />
+
+    <!-- Time -->
+    <TextView
+        android:id="@+id/tvReservationTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textColor="#64748B"
+        android:textSize="13sp" />
+
+    <!-- Purpose -->
+    <TextView
+        android:id="@+id/tvReservationPurpose"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:textColor="#64748B"
+        android:textSize="13sp" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="13dp"
+        android:background="#DCE4E8" />
+
+    <!-- Status -->
+    <TextView
+        android:id="@+id/tvReservationStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#EAF2F5"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="7dp"
+        android:text="Pending"
+        android:textColor="#397A8C"
+        android:textStyle="bold"
+        android:textSize="12sp" />
+
+</LinearLayout>
