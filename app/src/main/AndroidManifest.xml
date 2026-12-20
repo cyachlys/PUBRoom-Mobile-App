@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -11,16 +10,46 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PUBRoom">
+
+        <!-- Login Page: First page when app opens -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
+
+        <!-- Register Page -->
+        <activity
+            android:name=".ui.RegisterActivity"
+            android:exported="false" />
+        <!--booking-->
+        <activity
+            android:name=".ui.BookingFormActivity"
+            android:exported="false" />
+
+        <!-- Main Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+        <!--booking confirm-->
+        <activity
+            android:name=".ui.BookingConfirmationActivity"
+            android:exported="false" />
+        <!--reserv-->
+        <activity
+            android:name=".ui.MyReservationsActivity"
+            android:exported="false" />
+        <!--detail reserv-->
+        <activity
+            android:name=".ui.ReservationDetailActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
