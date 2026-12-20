@@ -1,3 +1,4 @@
+
 package com.example.pubroom.ui;
 
 import android.app.DatePickerDialog;
@@ -20,9 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.pubroom.R;
 
-import java.util.Arrays;
 import java.util.Calendar;
-import java.util.List;
 import java.util.Locale;
 
 public class BookingFormActivity extends AppCompatActivity {
@@ -44,8 +43,9 @@ public class BookingFormActivity extends AppCompatActivity {
     };
 
     private final String[] mainLibraryRooms = {
-            "Discussion Room 1",
-            "Discussion Room 2"
+            "Discussion Room A",
+            "Meeting Room B",
+            "Discussion Room C"
     };
 
     private final String[] libraryCornerRooms = {
@@ -56,6 +56,8 @@ public class BookingFormActivity extends AppCompatActivity {
             "Room 5",
             "Room 6"
     };
+
+    private String selectedRoomFromList;
 
     private final ActivityResultLauncher<String> imagePicker =
             registerForActivityResult(
@@ -77,6 +79,8 @@ public class BookingFormActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_booking_form);
+
+        selectedRoomFromList = getIntent().getStringExtra("selectedRoom");
 
         initializeViews();
         setupLocationSpinner();
@@ -108,7 +112,6 @@ public class BookingFormActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-
         spinnerLocation = findViewById(R.id.spinnerLocation);
         spinnerRoom = findViewById(R.id.spinnerRoom);
 
@@ -129,7 +132,6 @@ public class BookingFormActivity extends AppCompatActivity {
     }
 
     private void setupLocationSpinner() {
-
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
@@ -145,12 +147,12 @@ public class BookingFormActivity extends AppCompatActivity {
 
     private void updateRoomSpinner(int position) {
 
-        List<String> roomList;
+        String[] roomList;
 
         if (position == 0) {
-            roomList = Arrays.asList(mainLibraryRooms);
+            roomList = mainLibraryRooms;
         } else {
-            roomList = Arrays.asList(libraryCornerRooms);
+            roomList = libraryCornerRooms;
         }
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -164,12 +166,20 @@ public class BookingFormActivity extends AppCompatActivity {
         );
 
         spinnerRoom.setAdapter(adapter);
+
+        if (selectedRoomFromList != null) {
+            for (int i = 0; i < roomList.length; i++) {
+                if (roomList[i].equals(selectedRoomFromList)) {
+                    spinnerRoom.setSelection(i);
+                    break;
+                }
+            }
+
+            selectedRoomFromList = null;
+        }
     }
 
-    // DATE PICKER
-
     private void setupDatePicker() {
-
         etBookingDate.setOnClickListener(v -> {
 
             Calendar calendar = Calendar.getInstance();
@@ -202,10 +212,7 @@ public class BookingFormActivity extends AppCompatActivity {
         });
     }
 
-    // TIME PICKERS
-
     private void setupTimePickers() {
-
         etStartTime.setOnClickListener(v ->
                 showTimePicker(etStartTime));
 
@@ -242,8 +249,6 @@ public class BookingFormActivity extends AppCompatActivity {
         timePickerDialog.show();
     }
 
-    // SUBMIT BOOKING
-
     private void submitBooking() {
 
         String fullName = etFullName.getText().toString().trim();
@@ -262,7 +267,6 @@ public class BookingFormActivity extends AppCompatActivity {
 
         if (fullName.isEmpty() || batch.isEmpty()
                 || studentId.isEmpty()) {
-
             Toast.makeText(this,
                     "Please complete your student information.",
                     Toast.LENGTH_SHORT).show();
@@ -270,7 +274,6 @@ public class BookingFormActivity extends AppCompatActivity {
         }
 
         if (studentIdImageUri == null) {
-
             Toast.makeText(this,
                     "Please upload your Student ID Card photo.",
                     Toast.LENGTH_SHORT).show();
@@ -280,7 +283,6 @@ public class BookingFormActivity extends AppCompatActivity {
         if (bookingDate.isEmpty() || startTime.isEmpty()
                 || endTime.isEmpty() || purpose.isEmpty()
                 || participants.isEmpty()) {
-
             Toast.makeText(this,
                     "Please complete all booking fields.",
                     Toast.LENGTH_SHORT).show();
@@ -292,7 +294,6 @@ public class BookingFormActivity extends AppCompatActivity {
         try {
             participantCount = Integer.parseInt(participants);
         } catch (NumberFormatException e) {
-
             Toast.makeText(this,
                     "Please enter a valid number of participants.",
                     Toast.LENGTH_SHORT).show();
@@ -300,7 +301,6 @@ public class BookingFormActivity extends AppCompatActivity {
         }
 
         if (participantCount <= 0) {
-
             Toast.makeText(this,
                     "Participants must be at least 1.",
                     Toast.LENGTH_SHORT).show();

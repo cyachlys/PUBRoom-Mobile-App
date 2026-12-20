@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="navy">#183B56</color>
+    <color name="blue_teal">#397A8C</color>
+
+    <color name="soft_red">#D65F5F</color>
+    <color name="pale_red">#FCEEEE</color>
+
+    <color name="pale_blue">#EAF2F5</color>
+    <color name="background">#F7F9FA</color>
+    <color name="card_white">#FFFFFF</color>
+
+    <color name="dark_text">#263746</color>
+    <color name="secondary_text">#64748B</color>
+    <color name="hint_text">#9CA3AF</color>
+
+    <color name="border">#DCE4E8</color>
+
 </resources>

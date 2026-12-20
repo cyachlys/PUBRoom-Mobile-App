@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/navy"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:gravity="center"
+        android:text="PU"
+        android:textColor="@color/navy"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:background="@drawable/bg_splash_logo"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="PUBRoom"
+        android:textColor="@color/white"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_marginTop="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Space, Just a Tap Away."
+        android:textColor="@color/pale_blue"
+        android:textSize="14sp"
+        android:layout_marginTop="8dp"/>
+
+    <ProgressBar
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/blue_teal"
+        android:layout_marginTop="55dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Preparing your space..."
+        android:textColor="@color/pale_blue"
+        android:textSize="12sp"
+        android:layout_marginTop="14dp"/>
+
+    <View
+        android:layout_width="7dp"
+        android:layout_height="7dp"
+        android:background="@color/soft_red"
+        android:layout_marginTop="18dp"/>
+
+</LinearLayout>
