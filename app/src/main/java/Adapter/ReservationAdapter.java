@@ -57,10 +57,18 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
         holder.tvPurpose.setText("Purpose: " + item.purpose);
         holder.tvStatus.setText("Status: " + item.status);
 
-        if ("Approved".equalsIgnoreCase(item.status)) {
-            holder.tvStatus.setTextColor(Color.rgb(46, 125, 50));
-        } else {
+        if ("Upcoming".equalsIgnoreCase(item.status)) {
             holder.tvStatus.setTextColor(Color.rgb(239, 143, 0));
+        } else if ("Ongoing".equalsIgnoreCase(item.status)) {
+            holder.tvStatus.setTextColor(Color.rgb(46, 125, 50));
+        } else if ("Completed".equalsIgnoreCase(item.status)) {
+            holder.tvStatus.setTextColor(Color.rgb(33, 150, 243));
+        } else if ("Rejected".equalsIgnoreCase(item.status)) {
+            holder.tvStatus.setTextColor(Color.rgb(211, 47, 47));
+        } else if ("Cancelled".equalsIgnoreCase(item.status)) {
+            holder.tvStatus.setTextColor(Color.GRAY);
+        } else {
+            holder.tvStatus.setTextColor(Color.DKGRAY);
         }
 
         holder.itemView.setOnClickListener(v -> {
@@ -91,6 +99,7 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
     }
 
     public static class ReservationItem {
+        public String reservationId;
         public String room;
         public String date;
         public String time;
@@ -99,6 +108,7 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
         public String participants;
 
         public ReservationItem(
+                String reservationId,
                 String room,
                 String date,
                 String time,
@@ -106,6 +116,7 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
                 String status,
                 String participants) {
 
+            this.reservationId = reservationId;
             this.room = room;
             this.date = date;
             this.time = time;
@@ -115,4 +126,3 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
         }
     }
 }
-

@@ -6,10 +6,10 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,6 +19,15 @@ public class RoomListActivity extends AppCompatActivity {
 
     private EditText etSearchRoom;
     private LinearLayout roomListContainer;
+
+    private String selectedCategory = "All";
+    private String searchKeyword = "";
+
+    private final String[] roomNames = {
+            "Discussion Room A",
+            "Meeting Room B",
+            "Discussion Room C"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,57 +40,92 @@ public class RoomListActivity extends AppCompatActivity {
         roomListContainer = findViewById(R.id.roomListContainer);
 
         etSearchRoom.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start,
-                                          int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start,
-                                      int before, int count) {
-                filterRooms(s.toString());
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
             }
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
+
+                searchKeyword = s.toString().trim().toLowerCase();
+                applyFilters();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
         });
 
-        findViewById(R.id.btnAllRooms).setOnClickListener(v ->
-                showCategory("All"));
+        findViewById(R.id.btnAllRooms).setOnClickListener(v -> {
+            selectedCategory = "All";
+            applyFilters();
+        });
 
-        findViewById(R.id.btnStudyRooms).setOnClickListener(v ->
-                showCategory("Study"));
+        findViewById(R.id.btnStudyRooms).setOnClickListener(v -> {
+            selectedCategory = "Study";
+            applyFilters();
+        });
 
-        findViewById(R.id.btnMeetingRooms).setOnClickListener(v ->
-                showCategory("Meeting"));
+        findViewById(R.id.btnMeetingRooms).setOnClickListener(v -> {
+            selectedCategory = "Meeting";
+            applyFilters();
+        });
 
         setupRoomButtons();
     }
 
-    private void filterRooms(String keyword) {
+    private void applyFilters() {
+
         for (int i = 0; i < roomListContainer.getChildCount(); i++) {
+
             View card = roomListContainer.getChildAt(i);
 
+            TextView roomName = card.findViewById(R.id.tvRoomName);
+
+            if (roomName == null) {
+                continue;
+            }
+
+            String name = roomName.getText()
+                    .toString()
+                    .toLowerCase();
+
+            TextView roomType = null;
+
             if (card instanceof LinearLayout) {
-                TextView roomName = card.findViewById(R.id.tvRoomName);
+                LinearLayout layout = (LinearLayout) card;
 
-                if (roomName != null) {
-                    boolean matches = roomName.getText()
-                            .toString()
-                            .toLowerCase()
-                            .contains(keyword.toLowerCase());
+                if (layout.getChildCount() > 0) {
+                    View firstChild = layout.getChildAt(0);
 
-                    card.setVisibility(
-                            matches ? View.VISIBLE : View.GONE
-                    );
+                    if (firstChild instanceof TextView) {
+                        roomType = (TextView) firstChild;
+                    }
                 }
             }
-        }
-    }
 
-    private void showCategory(String category) {
-        Toast.makeText(this,
-                category + " Rooms selected",
-                Toast.LENGTH_SHORT).show();
+            String type = roomType == null
+                    ? ""
+                    : roomType.getText().toString().toLowerCase();
+
+            boolean matchesSearch = name.contains(searchKeyword);
+
+            boolean matchesCategory =
+                    selectedCategory.equals("All")
+                            || (selectedCategory.equals("Study")
+                            && type.contains("study"))
+                            || (selectedCategory.equals("Meeting")
+                            && type.contains("meeting"));
+
+            card.setVisibility(
+                    matchesSearch && matchesCategory
+                            ? View.VISIBLE
+                            : View.GONE
+            );
+        }
     }
 
     private void setupRoomButtons() {
@@ -96,13 +140,9 @@ public class RoomListActivity extends AppCompatActivity {
 
             final int index = i;
 
-            findViewById(buttonIds[i]).setOnClickListener(v -> {
+            Button button = findViewById(buttonIds[i]);
 
-                String[] roomNames = {
-                        "Discussion Room A",
-                        "Meeting Room B",
-                        "Discussion Room C"
-                };
+            button.setOnClickListener(v -> {
 
                 Intent intent = new Intent(
                         RoomListActivity.this,
@@ -110,6 +150,11 @@ public class RoomListActivity extends AppCompatActivity {
                 );
 
                 intent.putExtra("selectedRoom", roomNames[index]);
+
+                intent.putExtra(
+                        "location",
+                        "Main Library"
+                );
 
                 startActivity(intent);
             });
