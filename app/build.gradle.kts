@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.google.services)
+
 }
 
 android {
@@ -40,6 +42,10 @@ dependencies {
 
     // RecyclerView dependency
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-database")
+    implementation(libs.firebase.auth)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

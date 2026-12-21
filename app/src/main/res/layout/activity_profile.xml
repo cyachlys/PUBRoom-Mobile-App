@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Student Name"
+                    android:text="Loading..."
                     android:textColor="#183B56"
                     android:textSize="21sp"
                     android:textStyle="bold" />
@@ -77,7 +77,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="7dp"
-                    android:text="student@president.ac.id"
+                    android:text="Loading..."
                     android:textColor="#64748B"
                     android:textSize="14sp" />
 
@@ -121,10 +121,11 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvAccountName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Student Name"
+                    android:text="Loading..."
                     android:textColor="#263746"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -143,17 +144,18 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/tvAccountEmail"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="student@president.ac.id"
+                    android:text="Loading..."
                     android:textColor="#263746"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
-            <!-- Logout -->
+            <!-- Account Actions -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

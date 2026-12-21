@@ -71,21 +71,6 @@
 
             </LinearLayout>
 
-            <!-- Search -->
-            <TextView
-                android:id="@+id/searchRoom"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="25dp"
-                android:background="@drawable/bg_search"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="18dp"
-                android:text="⌕   Search study rooms..."
-                android:textColor="#9CA3AF"
-                android:textSize="14sp" />
-
             <!-- Booking Summary -->
             <TextView
                 android:layout_width="wrap_content"
@@ -122,9 +107,10 @@
                     android:padding="18dp">
 
                     <TextView
+                        android:id="@+id/tvUpcomingCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="02"
+                        android:text="0"
                         android:textColor="#183B56"
                         android:textSize="29sp"
                         android:textStyle="bold" />
@@ -139,7 +125,7 @@
 
                 </LinearLayout>
 
-                <!-- Pending -->
+                <!-- Ongoing -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="112dp"
@@ -151,9 +137,10 @@
                     android:padding="18dp">
 
                     <TextView
+                        android:id="@+id/tvOngoingCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="01"
+                        android:text="0"
                         android:textColor="#D65F5F"
                         android:textSize="29sp"
                         android:textStyle="bold" />
@@ -162,12 +149,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Pending"
+                        android:text="Ongoing"
                         android:textColor="#64748B"
                         android:textSize="13sp" />
 
                 </LinearLayout>
-
             </LinearLayout>
 
             <!-- Recommended Rooms Header -->

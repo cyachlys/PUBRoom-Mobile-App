@@ -1,4 +1,3 @@
-
 package com.example.pubroom.ui;
 
 import android.app.DatePickerDialog;
@@ -10,9 +9,12 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.SeekBar;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -30,7 +32,11 @@ public class BookingFormActivity extends AppCompatActivity {
 
     private EditText etFullName, etBatch, etStudentId;
     private EditText etBookingDate, etStartTime, etEndTime;
-    private EditText etPurpose, etParticipants;
+    private EditText etPurpose;
+
+    private SeekBar seekBarParticipants;
+    private TextView tvParticipantsValue;
+    private CheckBox cbConfirmBooking;
 
     private ImageView ivStudentIdPreview;
     private Button btnUploadStudentId, btnSubmitBooking;
@@ -65,12 +71,15 @@ public class BookingFormActivity extends AppCompatActivity {
                     uri -> {
                         if (uri != null) {
                             studentIdImageUri = uri;
+
                             ivStudentIdPreview.setImageURI(uri);
                             ivStudentIdPreview.setVisibility(View.VISIBLE);
 
-                            Toast.makeText(this,
+                            Toast.makeText(
+                                    this,
                                     "Student ID card photo selected.",
-                                    Toast.LENGTH_SHORT).show();
+                                    Toast.LENGTH_SHORT
+                            ).show();
                         }
                     }
             );
@@ -80,7 +89,8 @@ public class BookingFormActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_booking_form);
 
-        selectedRoomFromList = getIntent().getStringExtra("selectedRoom");
+        selectedRoomFromList =
+                getIntent().getStringExtra("selectedRoom");
 
         initializeViews();
         setupLocationSpinner();
@@ -89,6 +99,7 @@ public class BookingFormActivity extends AppCompatActivity {
 
         spinnerLocation.setOnItemSelectedListener(
                 new AdapterView.OnItemSelectedListener() {
+
                     @Override
                     public void onItemSelected(
                             AdapterView<?> parent,
@@ -100,18 +111,23 @@ public class BookingFormActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onNothingSelected(AdapterView<?> parent) {
+                    public void onNothingSelected(
+                            AdapterView<?> parent) {
                     }
-                });
+                }
+        );
 
         btnUploadStudentId.setOnClickListener(v ->
-                imagePicker.launch("image/*"));
+                imagePicker.launch("image/*")
+        );
 
         btnSubmitBooking.setOnClickListener(v ->
-                submitBooking());
+                submitBooking()
+        );
     }
 
     private void initializeViews() {
+
         spinnerLocation = findViewById(R.id.spinnerLocation);
         spinnerRoom = findViewById(R.id.spinnerRoom);
 
@@ -124,14 +140,52 @@ public class BookingFormActivity extends AppCompatActivity {
         etEndTime = findViewById(R.id.etEndTime);
 
         etPurpose = findViewById(R.id.etPurpose);
-        etParticipants = findViewById(R.id.etParticipants);
 
-        ivStudentIdPreview = findViewById(R.id.ivStudentIdPreview);
-        btnUploadStudentId = findViewById(R.id.btnUploadStudentId);
-        btnSubmitBooking = findViewById(R.id.btnSubmitBooking);
+        seekBarParticipants = findViewById(R.id.seekBarParticipants);
+        tvParticipantsValue = findViewById(R.id.tvParticipantsValue);
+        cbConfirmBooking = findViewById(R.id.cbConfirmBooking);
+
+        ivStudentIdPreview =
+                findViewById(R.id.ivStudentIdPreview);
+
+        btnUploadStudentId =
+                findViewById(R.id.btnUploadStudentId);
+
+        btnSubmitBooking =
+                findViewById(R.id.btnSubmitBooking);
+
+        seekBarParticipants.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+
+                    @Override
+                    public void onProgressChanged(
+                            SeekBar seekBar,
+                            int progress,
+                            boolean fromUser) {
+
+                        int participants = progress + 1;
+
+                        tvParticipantsValue.setText(
+                                participants +
+                                        (participants == 1
+                                                ? " Participant"
+                                                : " Participants")
+                        );
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar seekBar) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar seekBar) {
+                    }
+                }
+        );
     }
 
     private void setupLocationSpinner() {
+
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
@@ -147,13 +201,9 @@ public class BookingFormActivity extends AppCompatActivity {
 
     private void updateRoomSpinner(int position) {
 
-        String[] roomList;
-
-        if (position == 0) {
-            roomList = mainLibraryRooms;
-        } else {
-            roomList = libraryCornerRooms;
-        }
+        String[] roomList = position == 0
+                ? mainLibraryRooms
+                : libraryCornerRooms;
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
@@ -168,7 +218,9 @@ public class BookingFormActivity extends AppCompatActivity {
         spinnerRoom.setAdapter(adapter);
 
         if (selectedRoomFromList != null) {
+
             for (int i = 0; i < roomList.length; i++) {
+
                 if (roomList[i].equals(selectedRoomFromList)) {
                     spinnerRoom.setSelection(i);
                     break;
@@ -180,44 +232,47 @@ public class BookingFormActivity extends AppCompatActivity {
     }
 
     private void setupDatePicker() {
+
         etBookingDate.setOnClickListener(v -> {
 
             Calendar calendar = Calendar.getInstance();
 
-            DatePickerDialog datePickerDialog =
-                    new DatePickerDialog(
-                            this,
-                            (datePicker, year, month, day) -> {
+            DatePickerDialog dialog = new DatePickerDialog(
+                    this,
+                    (datePicker, year, month, day) -> {
 
-                                String selectedDate = String.format(
-                                        Locale.getDefault(),
-                                        "%02d/%02d/%04d",
-                                        day,
-                                        month + 1,
-                                        year
-                                );
+                        String selectedDate = String.format(
+                                Locale.getDefault(),
+                                "%02d/%02d/%04d",
+                                day,
+                                month + 1,
+                                year
+                        );
 
-                                etBookingDate.setText(selectedDate);
-                            },
-                            calendar.get(Calendar.YEAR),
-                            calendar.get(Calendar.MONTH),
-                            calendar.get(Calendar.DAY_OF_MONTH)
-                    );
+                        etBookingDate.setText(selectedDate);
+                    },
+                    calendar.get(Calendar.YEAR),
+                    calendar.get(Calendar.MONTH),
+                    calendar.get(Calendar.DAY_OF_MONTH)
+            );
 
-            datePickerDialog.getDatePicker().setMinDate(
+            dialog.getDatePicker().setMinDate(
                     System.currentTimeMillis() - 1000
             );
 
-            datePickerDialog.show();
+            dialog.show();
         });
     }
 
     private void setupTimePickers() {
+
         etStartTime.setOnClickListener(v ->
-                showTimePicker(etStartTime));
+                showTimePicker(etStartTime)
+        );
 
         etEndTime.setOnClickListener(v ->
-                showTimePicker(etEndTime));
+                showTimePicker(etEndTime)
+        );
     }
 
     private void showTimePicker(EditText targetField) {
@@ -227,85 +282,153 @@ public class BookingFormActivity extends AppCompatActivity {
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
         int minute = calendar.get(Calendar.MINUTE);
 
-        TimePickerDialog timePickerDialog =
-                new TimePickerDialog(
-                        this,
-                        (timePicker, selectedHour, selectedMinute) -> {
+        TimePickerDialog dialog = new TimePickerDialog(
+                this,
+                (timePicker, selectedHour, selectedMinute) -> {
 
-                            String selectedTime = String.format(
-                                    Locale.getDefault(),
-                                    "%02d.%02d",
-                                    selectedHour,
-                                    selectedMinute
-                            );
+                    String selectedTime = String.format(
+                            Locale.getDefault(),
+                            "%02d.%02d",
+                            selectedHour,
+                            selectedMinute
+                    );
 
-                            targetField.setText(selectedTime);
-                        },
-                        hour,
-                        minute,
-                        true
-                );
+                    targetField.setText(selectedTime);
+                },
+                hour,
+                minute,
+                true
+        );
 
-        timePickerDialog.show();
+        dialog.show();
+    }
+
+    private int convertTimeToMinutes(String time) {
+
+        try {
+
+            String[] parts = time.split("\\.");
+
+            if (parts.length != 2) {
+                return -1;
+            }
+
+            int hour = Integer.parseInt(parts[0]);
+            int minute = Integer.parseInt(parts[1]);
+
+            if (hour < 0 || hour > 23
+                    || minute < 0 || minute > 59) {
+                return -1;
+            }
+
+            return hour * 60 + minute;
+
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     private void submitBooking() {
 
-        String fullName = etFullName.getText().toString().trim();
-        String batch = etBatch.getText().toString().trim();
-        String studentId = etStudentId.getText().toString().trim();
+        String fullName =
+                etFullName.getText().toString().trim();
 
-        String location = spinnerLocation.getSelectedItem().toString();
-        String room = spinnerRoom.getSelectedItem().toString();
+        String batch =
+                etBatch.getText().toString().trim();
 
-        String bookingDate = etBookingDate.getText().toString().trim();
-        String startTime = etStartTime.getText().toString().trim();
-        String endTime = etEndTime.getText().toString().trim();
+        String studentId =
+                etStudentId.getText().toString().trim();
 
-        String purpose = etPurpose.getText().toString().trim();
-        String participants = etParticipants.getText().toString().trim();
+        String bookingDate =
+                etBookingDate.getText().toString().trim();
 
-        if (fullName.isEmpty() || batch.isEmpty()
+        String startTime =
+                etStartTime.getText().toString().trim();
+
+        String endTime =
+                etEndTime.getText().toString().trim();
+
+        String purpose =
+                etPurpose.getText().toString().trim();
+
+        String participants = String.valueOf(
+                seekBarParticipants.getProgress() + 1
+        );
+
+        if (fullName.isEmpty()
+                || batch.isEmpty()
                 || studentId.isEmpty()) {
-            Toast.makeText(this,
-                    "Please complete your student information.",
-                    Toast.LENGTH_SHORT).show();
+
+            showMessage(
+                    "Please complete your student information."
+            );
             return;
         }
 
         if (studentIdImageUri == null) {
-            Toast.makeText(this,
-                    "Please upload your Student ID Card photo.",
-                    Toast.LENGTH_SHORT).show();
+
+            showMessage(
+                    "Please upload your Student ID Card photo."
+            );
             return;
         }
 
-        if (bookingDate.isEmpty() || startTime.isEmpty()
-                || endTime.isEmpty() || purpose.isEmpty()
-                || participants.isEmpty()) {
-            Toast.makeText(this,
-                    "Please complete all booking fields.",
-                    Toast.LENGTH_SHORT).show();
+        if (bookingDate.isEmpty()
+                || startTime.isEmpty()
+                || endTime.isEmpty()
+                || purpose.isEmpty()) {
+
+            showMessage(
+                    "Please complete all booking fields."
+            );
             return;
         }
 
-        int participantCount;
+        if (!cbConfirmBooking.isChecked()) {
 
-        try {
-            participantCount = Integer.parseInt(participants);
-        } catch (NumberFormatException e) {
-            Toast.makeText(this,
-                    "Please enter a valid number of participants.",
-                    Toast.LENGTH_SHORT).show();
+            showMessage(
+                    "Please confirm that your booking information is correct."
+            );
             return;
         }
 
-        if (participantCount <= 0) {
-            Toast.makeText(this,
-                    "Participants must be at least 1.",
-                    Toast.LENGTH_SHORT).show();
+        if (spinnerLocation.getSelectedItem() == null
+                || spinnerRoom.getSelectedItem() == null) {
+
+            showMessage("Please select a location and room.");
             return;
         }
+
+        int startMinutes = convertTimeToMinutes(startTime);
+        int endMinutes = convertTimeToMinutes(endTime);
+
+        if (startMinutes < 0 || endMinutes < 0) {
+
+            showMessage("Please select valid booking times.");
+            return;
+        }
+
+        if (startMinutes >= endMinutes) {
+
+            showMessage(
+                    "End time must be later than start time."
+            );
+            return;
+        }
+
+        if (endMinutes > 21 * 60) {
+
+            showMessage(
+                    "Booking is only allowed until 21:00."
+            );
+            return;
+        }
+
+        String location =
+                spinnerLocation.getSelectedItem().toString();
+
+        String room =
+                spinnerRoom.getSelectedItem().toString();
 
         Intent intent = new Intent(
                 BookingFormActivity.this,
@@ -315,7 +438,11 @@ public class BookingFormActivity extends AppCompatActivity {
         intent.putExtra("fullName", fullName);
         intent.putExtra("batch", batch);
         intent.putExtra("studentId", studentId);
-        intent.putExtra("studentIdImage", studentIdImageUri.toString());
+
+        intent.putExtra(
+                "studentIdImage",
+                studentIdImageUri.toString()
+        );
 
         intent.putExtra("location", location);
         intent.putExtra("room", room);
@@ -328,5 +455,14 @@ public class BookingFormActivity extends AppCompatActivity {
         intent.putExtra("participants", participants);
 
         startActivity(intent);
+    }
+
+    private void showMessage(String message) {
+
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
     }
 }

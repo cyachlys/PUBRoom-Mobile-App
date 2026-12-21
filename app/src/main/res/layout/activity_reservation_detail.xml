@@ -33,10 +33,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
+            android:layout_marginBottom="22dp"
             android:text="Review the information of your reservation."
             android:textColor="#64748B"
-            android:textSize="13sp"
-            android:layout_marginBottom="22dp" />
+            android:textSize="13sp" />
 
         <!-- Reservation Card -->
         <LinearLayout
@@ -70,8 +70,8 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#DCE4E8"
-                android:layout_marginBottom="20dp" />
+                android:layout_marginBottom="20dp"
+                android:background="#DCE4E8" />
 
             <!-- Date -->
             <TextView
@@ -148,8 +148,8 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#DCE4E8"
-                android:layout_marginBottom="18dp" />
+                android:layout_marginBottom="18dp"
+                android:background="#DCE4E8" />
 
             <!-- Booking Status -->
             <TextView
@@ -167,7 +167,7 @@
                 android:background="#EAF2F5"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="9dp"
-                android:text="Pending"
+                android:text="Upcoming"
                 android:textColor="#397A8C"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -180,9 +180,22 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="24dp"
-            android:layout_marginBottom="20dp"
             android:backgroundTint="#183B56"
             android:text="Back to My Bookings"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Cancel Booking Button -->
+        <Button
+            android:id="@+id/btnCancelBooking"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="#D9534F"
+            android:text="Cancel Booking"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
